@@ -471,6 +471,21 @@ button {
   border-color: rgba(240, 180, 41, 0.65);
 }
 
+.link-card-assoc {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.16) 0%, #182234 55%, #1f1b38 100%);
+  border-color: rgba(167, 139, 250, 0.42);
+}
+
+.link-card-assoc:hover {
+  border-color: rgba(167, 139, 250, 0.72);
+}
+
+.link-icon-assoc {
+  background: rgba(167, 139, 250, 0.14);
+  border-color: rgba(167, 139, 250, 0.38);
+  color: #c4b5fd;
+}
+
 @media (max-width: 800px) {
   .site-tabs {
     width: 100%;

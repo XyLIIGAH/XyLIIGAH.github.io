@@ -84,6 +84,13 @@ const ICONS = {
          stroke-linecap="round" stroke-linejoin="round">
       <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
       <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+    </svg>`,
+  brain: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+      <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+      <path d="M12 5v13"/>
     </svg>`
 };
 
@@ -98,6 +105,10 @@ function siteTabsNav(active = "lectures") {
         <span class="site-tab-icon" aria-hidden="true">${ICONS.prep}</span>
         <span>Подготовка к зачёту по радиоматериалам</span>
       </a>
+      <a class="site-tab${active === "assoc" ? " active" : ""}" href="radiomaterials-assoc/">
+        <span class="site-tab-icon" aria-hidden="true">${ICONS.brain}</span>
+        <span>Через ассоциации</span>
+      </a>
     </nav>
   `;
 }
@@ -109,6 +120,14 @@ function prepFeatureCard() {
       <div class="link-text">
         <h3>Подготовка к зачёту по радиоматериалам</h3>
         <p>Интерактивная база (108 вопросов), калькуляторы маркировки, схемы по ГОСТ, величины и симулятор зачёта</p>
+      </div>
+      <div class="link-arrow" aria-hidden="true">${ICONS.arrow}</div>
+    </a>
+    <a class="link-card link-card-assoc" href="radiomaterials-assoc/">
+      <div class="link-icon link-icon-assoc" aria-hidden="true">${ICONS.brain}</div>
+      <div class="link-text">
+        <h3>Радиоматериалы через ассоциации (Дворец памяти)</h3>
+        <p>Все 108 вопросов, маркировка, ГОСТ, дуэли материалов и 3D флеш-карты через яркие образы и мнемоники</p>
       </div>
       <div class="link-arrow" aria-hidden="true">${ICONS.arrow}</div>
     </a>
