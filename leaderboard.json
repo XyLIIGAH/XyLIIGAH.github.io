@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:40:00Z",
+  "updatedAt": "2026-12-19T15:48:06Z",
   "formula": {
     "learnedWeight": 5,
     "mcqPctWeight": 4,
@@ -9,5 +9,19 @@
     "drillsCap": 60,
     "maxScore": 1360
   },
-  "players": []
+  "players": [
+    {
+      "name": "начальник",
+      "group": "ри-251150",
+      "github": "XyLIIGAH",
+      "learned": 0,
+      "mcqPct": 85,
+      "mcqLabel": "17/20 (85%)",
+      "freeDone": 2,
+      "drills": 3,
+      "score": 365,
+      "rank": "Практик",
+      "updatedAt": "2026-12-19T15:47:54Z"
+    }
+  ]
 }
