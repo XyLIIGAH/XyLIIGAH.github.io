@@ -78,8 +78,42 @@ const ICONS = {
          stroke-linecap="round" stroke-linejoin="round">
       <line x1="5" y1="12" x2="19" y2="12"/>
       <polyline points="12 5 19 12 12 19"/>
+    </svg>`,
+  prep: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+      <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
     </svg>`
 };
+
+function siteTabsNav(active = "lectures") {
+  return `
+    <nav class="site-tabs" aria-label="Разделы сайта">
+      <a class="site-tab${active === "lectures" ? " active" : ""}" href="#/">
+        <span class="site-tab-icon" aria-hidden="true">${ICONS.book}</span>
+        <span>Конспекты лекций</span>
+      </a>
+      <a class="site-tab${active === "prep" ? " active" : ""}" href="radiomaterials-prep/">
+        <span class="site-tab-icon" aria-hidden="true">${ICONS.prep}</span>
+        <span>Подготовка к зачёту по радиоматериалам</span>
+      </a>
+    </nav>
+  `;
+}
+
+function prepFeatureCard() {
+  return `
+    <a class="link-card link-card-featured" href="radiomaterials-prep/">
+      <div class="link-icon" aria-hidden="true">${ICONS.prep}</div>
+      <div class="link-text">
+        <h3>Подготовка к зачёту по радиоматериалам</h3>
+        <p>Интерактивная база (108 вопросов), калькуляторы маркировки, схемы по ГОСТ, величины и симулятор зачёта</p>
+      </div>
+      <div class="link-arrow" aria-hidden="true">${ICONS.arrow}</div>
+    </a>
+  `;
+}
 
 function parseHash() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -136,6 +170,7 @@ function homeView() {
           <small>Конспект лекций</small>
           <strong>Радиотехнические дисциплины</strong>
         </div>
+        ${siteTabsNav("lectures")}
       </header>
       <section class="hero">
         <h1>Выберите предмет</h1>
@@ -160,6 +195,14 @@ function homeView() {
             </p>
           </a>
         `).join("")}
+      </div>
+
+      <h2 class="section-title">
+        <span class="section-icon">${ICONS.prep}</span>
+        Подготовка к зачёту
+      </h2>
+      <div class="links">
+        ${prepFeatureCard()}
       </div>
 
       ${links.length ? `
@@ -199,8 +242,16 @@ function courseView(course) {
           <small>${escapeHtml(course.subtitle || "Курс")}</small>
           <strong>${escapeHtml(course.title)}</strong>
         </div>
-        <a class="crumb" href="#/">Все предметы</a>
+        <div class="topbar-nav">
+          ${siteTabsNav("lectures")}
+          <a class="crumb" href="#/">Все предметы</a>
+        </div>
       </header>
+      ${course.id === "radiomaterials" ? `
+        <div class="links" style="margin-bottom:28px">
+          ${prepFeatureCard()}
+        </div>
+      ` : ""}
       <section class="page-head">
         <h1>Лекции</h1>
         <p class="lead">Папки с картинками внутри курса автоматически становятся лекциями.</p>

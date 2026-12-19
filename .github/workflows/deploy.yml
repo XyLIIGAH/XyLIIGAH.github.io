@@ -31,6 +31,7 @@ jobs:
           cp css/style.css _site/css/
           cp js/app.js _site/js/
           cp -R lectures _site/
+          cp -R radiomaterials-prep _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
