@@ -51,6 +51,7 @@ function updateDashboardStats() {
   if (elF) elF.textContent = state.freeDone;
   const elD = document.getElementById('statDrills');
   if (elD) elD.textContent = state.drillsSolved;
+  if (typeof updateLeaderboardSelf === 'function') updateLeaderboardSelf();
 }
 
 /* ---------- NAVIGATION ---------- */

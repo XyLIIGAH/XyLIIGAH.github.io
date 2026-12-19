@@ -47,6 +47,7 @@ let catalog = {
   courses: COURSE_FALLBACK.map((c) => ({ ...c, lectures: [] })),
   links: LINK_FALLBACK
 };
+let leaderboardTop = [];
 let lightboxKeys = null;
 
 /* ---------- Иконки ---------- */
@@ -84,6 +85,16 @@ const ICONS = {
          stroke-linecap="round" stroke-linejoin="round">
       <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
       <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+    </svg>`,
+  trophy: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+      <path d="M4 22h16"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
     </svg>`
 };
 
@@ -109,6 +120,30 @@ function prepFeatureCard() {
       <div class="link-text">
         <h3>Подготовка к зачёту по радиоматериалам</h3>
         <p>Интерактивная база (108 вопросов), калькуляторы маркировки, схемы по ГОСТ, величины и симулятор зачёта</p>
+      </div>
+      <div class="link-arrow" aria-hidden="true">${ICONS.arrow}</div>
+    </a>
+  `;
+}
+
+function leaderboardPreviewCard() {
+  const medals = ["🥇", "🥈", "🥉"];
+  const topHtml = leaderboardTop.length
+    ? `<div class="lb-mini-list">${leaderboardTop.slice(0, 3).map((p, i) => `
+        <span class="lb-mini-pill">
+          <span>${medals[i]}</span>
+          <strong>${escapeHtml(p.name)}</strong>
+          <span class="lb-mini-pts">${p.score} б.</span>
+        </span>
+      `).join("")}</div>`
+    : `<p>Таблица лидеров на GitHub — отмечай вопросы, проходи тест и отправь свой результат первым!</p>`;
+
+  return `
+    <a class="link-card link-card-trophy" href="radiomaterials-prep/#leaderboard">
+      <div class="link-icon" aria-hidden="true">${ICONS.trophy}</div>
+      <div class="link-text">
+        <h3>Рейтинг лучших по подготовке</h3>
+        ${topHtml}
       </div>
       <div class="link-arrow" aria-hidden="true">${ICONS.arrow}</div>
     </a>
@@ -203,6 +238,7 @@ function homeView() {
       </h2>
       <div class="links">
         ${prepFeatureCard()}
+        ${leaderboardPreviewCard()}
       </div>
 
       ${links.length ? `
@@ -389,6 +425,50 @@ function plural(n, one, few, many) {
   return many;
 }
 
+async function loadLeaderboardPreview() {
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
+  const scoreOf = (l, m, f, d) => l * 5 + m * 4 + Math.min(f, 30) * 8 + Math.min(d, 60) * 3;
+  const byKey = new Map();
+  const add = (p) => {
+    if (!p || !p.name) return;
+    const key = p.github ? `gh:${String(p.github).toLowerCase()}` : `name:${String(p.name).toLowerCase()}`;
+    const l = clamp(p.learned, 0, 108);
+    const m = clamp(p.mcqPct, 0, 100);
+    const f = clamp(p.freeDone, 0, 500);
+    const d = clamp(p.drills, 0, 1000);
+    const score = scoreOf(l, m, f, d);
+    const prev = byKey.get(key);
+    if (!prev || score > prev.score) byKey.set(key, { name: String(p.name).slice(0, 28), score });
+  };
+  try {
+    const r = await fetch("leaderboard.json", { cache: "no-store" });
+    if (r.ok) {
+      const data = await r.json();
+      (data.players || []).forEach(add);
+    }
+  } catch {}
+  try {
+    const r = await fetch("https://api.github.com/repos/XyLIIGAH/XyLIIGAH.github.io/issues?state=all&per_page=50", {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (r.ok) {
+      const issues = await r.json();
+      (Array.isArray(issues) ? issues : []).forEach((issue) => {
+        if (issue.pull_request) return;
+        const body = String(issue.body || "");
+        const m = body.match(/<!--\s*LEADERBOARD_JSON\s*(\{[\s\S]*?\})\s*-->/);
+        if (!m) return;
+        try {
+          const raw = JSON.parse(m[1]);
+          add({ ...raw, github: issue.user?.login || "" });
+        } catch {}
+      });
+    }
+  } catch {}
+  leaderboardTop = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
+  if (!parseHash().courseId) render();
+}
+
 async function boot() {
   try {
     const res = await fetch("lectures.json", { cache: "no-store" });
@@ -404,6 +484,7 @@ async function boot() {
   }
   render();
   addEventListener("hashchange", render);
+  loadLeaderboardPreview();
 }
 
 boot();

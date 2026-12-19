@@ -27,7 +27,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site/css _site/js _site/lectures
-          cp index.html lectures.json .nojekyll _site/
+          cp index.html lectures.json leaderboard.json .nojekyll _site/
           cp css/style.css _site/css/
           cp js/app.js _site/js/
           cp -R lectures _site/

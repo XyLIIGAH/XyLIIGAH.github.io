@@ -39,6 +39,7 @@
       <button class="nav-tab" data-sec="materials" onclick="switchSection('materials')"><span class="tab-num">4</span> Виды и плюсы/минусы</button>
       <button class="nav-tab" data-sec="quantities" onclick="switchSection('quantities')"><span class="tab-num">5</span> Величины и задачи</button>
       <button class="nav-tab" data-sec="exam" onclick="switchSection('exam')">🎓 Симулятор зачёта (108)</button>
+      <button class="nav-tab" data-sec="leaderboard" onclick="switchSection('leaderboard')">🏆 Рейтинг</button>
     </nav>
   </header>
 
@@ -70,6 +71,19 @@
         <div class="card">
           <div class="stat-val" id="statDrills">0</div>
           <div class="stat-lbl">Решено тренажёров (маркировка / УГО / единицы)</div>
+        </div>
+      </div>
+
+      <div class="card card-interactive lb-dash-banner" onclick="switchSection('leaderboard')" style="margin-bottom: 20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="lb-dash-trophy">🏆</div>
+            <div>
+              <div style="font-size:15.5px; font-weight:800;">Рейтинг лучших по подготовке</div>
+              <div style="font-size:13px; color:var(--text-muted);">Твой автоматический балл: <strong id="dashLbScore" style="color:var(--primary);">0 / 1360</strong> · <span id="dashLbRank">🌱 Новичок</span></div>
+            </div>
+          </div>
+          <span class="btn btn-primary btn-sm">Открыть рейтинг и отправить результат →</span>
         </div>
       </div>
 
@@ -487,10 +501,46 @@
         <div id="q108Container"></div>
       </div>
     </section>
+
+    <!-- ==================== LEADERBOARD ==================== -->
+    <section id="sec-leaderboard" class="section">
+      <div class="section-head">
+        <div>
+          <h1>🏆 Рейтинг лучших по подготовке</h1>
+          <p>Общий балл считается автоматически из твоего прогресса (выученные вопросы × 5, лучший тест × 4, самостоятельные ответы × 8, тренажёры × 3). Хранение и автообновление работают прямо через GitHub.</p>
+        </div>
+        <button class="btn btn-sm" onclick="fetchLeaderboard(true)">🔄 Обновить таблицу</button>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <h2 style="margin-bottom: 12px;">📊 Твой текущий результат</h2>
+        <div id="lbMySummary"></div>
+
+        <div class="lb-publish-bar">
+          <input id="lbNameInput" class="text-input" maxlength="28" placeholder="Твоё имя или ник (например, Иван)" />
+          <input id="lbGroupInput" class="text-input" maxlength="20" placeholder="Группа (необязательно, напр. РИ-240901)" />
+          <button class="btn btn-primary" onclick="submitToGitHubLeaderboard()">📤 Опубликовать на GitHub</button>
+          <button class="btn" onclick="copyLeaderboardResult()" title="Скопировать текст результата">📋 Скопировать</button>
+        </div>
+        <div id="lbSubmitNote" class="lb-note" style="display:none;"></div>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 10px;">
+          Как это работает: кнопка открывает предзаполненный GitHub Issue — достаточно нажать там <strong>Create / Submit new issue</strong>. Бот проверит данные, обновит <code>leaderboard.json</code> и автоматически закроет обращение.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <h2>🥇 Таблица лидеров</h2>
+          <span id="lbStatus" style="font-size:12.5px; color:var(--text-muted);">Загрузка рейтинга…</span>
+        </div>
+        <div id="lbTableWrap"></div>
+      </div>
+    </section>
   </main>
 
   <script src="data-base.js"></script>
   <script src="data-exam.js"></script>
   <script src="app.js"></script>
+  <script src="leaderboard.js"></script>
 </body>
 </html>

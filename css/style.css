@@ -471,6 +471,38 @@ button {
   border-color: rgba(240, 180, 41, 0.65);
 }
 
+.link-card-trophy {
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.08) 0%, #182234 55%, #1e2b42 100%);
+  border-color: rgba(240, 180, 41, 0.28);
+}
+
+.link-card-trophy:hover {
+  border-color: rgba(240, 180, 41, 0.55);
+}
+
+.lb-mini-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.lb-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.lb-mini-pts {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 @media (max-width: 800px) {
   .site-tabs {
     width: 100%;
