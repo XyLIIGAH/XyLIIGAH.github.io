@@ -1086,6 +1086,7 @@ function filterPrinciples(cat, btn) {
       <div class="principle-essence">💡 Суть: ${formatMath(p.essence)}</div>
       <div class="principle-block" style="white-space:pre-line;"><span class="principle-block-title">Как работает:</span> ${formatMath(p.how)}</div>
       <div class="principle-block"><span class="principle-block-title">Зачем нужен / применение:</span> ${formatMath(p.why)}</div>
+      ${p.svg ? `<div class="principle-diagram">${p.svg}${p.svgCap ? `<div class="principle-diagram-cap">${formatMath(p.svgCap)}</div>` : ''}</div>` : ''}
       ${renderFormulaGroup(p.formula)}
     </div>
   `).join('');
