@@ -1,27 +1,13 @@
 {
-  "updatedAt": "2026-12-19T15:48:06Z",
+  "subject": "military-history",
+  "updatedAt": "2026-12-26T13:05:00Z",
   "formula": {
-    "learnedWeight": 5,
-    "mcqPctWeight": 4,
-    "freeWeight": 8,
-    "freeCap": 30,
-    "drillsWeight": 3,
-    "drillsCap": 60,
-    "maxScore": 1360
+    "learnedWeight": 15,
+    "battlesWeight": 20,
+    "quizPctWeight": 3,
+    "duelWinsWeight": 7,
+    "duelWinsCap": 30,
+    "maxScore": 1400
   },
-  "players": [
-    {
-      "name": "начальник",
-      "group": "ри-251150",
-      "github": "XyLIIGAH",
-      "learned": 0,
-      "mcqPct": 85,
-      "mcqLabel": "17/20 (85%)",
-      "freeDone": 2,
-      "drills": 3,
-      "score": 365,
-      "rank": "Практик",
-      "updatedAt": "2026-12-19T15:47:54Z"
-    }
-  ]
+  "players": []
 }

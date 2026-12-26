@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Военная история — Интерактивный атлас подготовки к зачёту на «5»</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">⚔</div>
+        <div>
+          <div class="brand-title">Атлас Военной Истории</div>
+          <div class="brand-sub">Кафедра ВКС • 38 вопросов • Хронология и тактические схемы</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <button class="nav-btn active" data-view="chronicle">📜 Хроника (38)</button>
+        <button class="nav-btn" data-view="battles">🗺 Схемы сражений (16)</button>
+        <button class="nav-btn" data-view="trainer">🧠 Тренажёр битв (16)</button>
+        <button class="nav-btn" data-view="plan">📅 План на 7 дней</button>
+        <button class="nav-btn" data-view="exam">🎯 Экзаменатор</button>
+        <button class="nav-btn" data-view="leaderboard">🏆 Рейтинг</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="back-home-btn" href="../" title="Вернуться на главную к конспектам лекций">← Конспекты</a>
+        <div class="progress-pill" title="Прогресс изучения 38 вопросов">
+          <span id="progress-label">0 / 38</span>
+          <div class="progress-bar-mini"><div id="progress-fill-mini"></div></div>
+          <span id="grade-badge" class="grade-badge">старт</span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Переключить тему (Светлая / Ночной штаб)">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chronological Spine -->
+  <section class="timeline-ribbon" aria-label="Хронологическая нить эпох">
+    <div class="timeline-inner" id="era-ribbon"></div>
+  </section>
+
+  <main class="container">
+    <!-- VIEW 1: CHRONICLE (ALL 38 QUESTIONS) -->
+    <section id="view-chronicle" class="view active">
+      <div class="hero-banner">
+        <div class="hero-left">
+          <div class="eyebrow">ДИФФЕРЕНЦИРОВАННЫЙ ЗАЧЁТ • КУРС «ВОЕННАЯ ИСТОРИЯ»</div>
+          <h1>От фаланги до высокоточного МАРУ: 2400 лет эволюции военного искусства</h1>
+          <p class="hero-lead">
+            Весь материал из 8 лекций и 38 билетов выстроен как единый хронологический сюжет:
+            каждая эпоха отвечает на вызов предыдущей. Читайте по порядку, кликайте фазы на схемах сражений
+            и отмечайте выученные вопросы — прогресс сохраняется автоматически.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">38</div>
+            <div class="stat-lbl">билетов с ответами на «5»</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">16</div>
+            <div class="stat-lbl">пошаговых схем сражений</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5–7</div>
+            <div class="stat-lbl">дней до уверенной «5»</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search bar -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="search-input" type="search" placeholder="Поиск по номеру, полководцу, битве или термину (например: Канны, Суворов, МАРУ, 1380)..." />
+        </div>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all">Все 38</button>
+          <button class="chip" data-filter="unlearned">Не выучено</button>
+          <button class="chip" data-filter="with-battle">Со схемами битв</button>
+          <button class="chip" data-filter="vks">Блок ВКС (30–38)</button>
+        </div>
+        <select id="day-filter" class="day-select" aria-label="Фильтр по дню плана">
+          <option value="all">Все дни плана</option>
+          <option value="1">День 1 — Античность (1–9)</option>
+          <option value="2">День 2 — Русь и Царство (10–14)</option>
+          <option value="3">День 3 — XVIII в. и 1812 (15–19)</option>
+          <option value="4">День 4 — XIX–XX вв. и РККА (20–24)</option>
+          <option value="5">День 5 — ВОВ 1941–1945 (25–29)</option>
+          <option value="6">День 6 — Локальные войны и ВКС (30–38)</option>
+        </select>
+      </div>
+
+      <!-- Chronicle Content -->
+      <div id="chronicle-list" class="chronicle-list"></div>
+    </section>
+
+    <!-- VIEW 2: BATTLE ATLAS -->
+    <section id="view-battles" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">ТАКТИЧЕСКИЙ АТЛАС • СТИЛЬ YOUTUBE-РАЗБОРОВ</div>
+          <h2>16 ключевых сражений: понятные схемы, стороны и справка</h2>
+          <p>Каждая схема переработана в наглядном тактическом формате: полоса соотношения сил, понятные знаки войск, цель манёвра, карточки «Кто против кого», мнемоника и ссылка на YouTube-разбор. Нажмите «🙈 Проверить себя» на любой битве, чтобы скрыть подсказки.</p>
+        </div>
+        <div class="battle-quick-jump" id="battle-pills"></div>
+      </div>
+      <div id="battles-gallery" class="battles-gallery"></div>
+    </section>
+
+    <!-- VIEW 2.5: BATTLE MEMORY TRAINER -->
+    <section id="view-trainer" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">ТРЕНАЖЁР ПАМЯТИ • ПРОТИВОБОРСТВУЮЩИЕ СТОРОНЫ И СПРАВКА</div>
+          <h2>Запомнить все 16 сражений за один вечер</h2>
+          <p>Три режима запоминания: переворачивающиеся флеш-карточки, интерактивная дуэль (включая угадывание битвы по «слепой» схеме без подписей!) и сводная таблица-шпаргалка с режимом скрытия колонок.</p>
+        </div>
+      </div>
+
+      <div class="trainer-tabs" id="trainer-tabs">
+        <button class="trainer-tab active" data-tmode="flashcards">🗂 Флеш-карточки (16)</button>
+        <button class="trainer-tab" data-tmode="duel">⚔ Дуэль: Стороны, справка и схемы</button>
+        <button class="trainer-tab" data-tmode="table">📋 Таблица-шпаргалка (самопроверка)</button>
+      </div>
+
+      <div id="trainer-stage" class="trainer-stage"></div>
+    </section>
+
+    <!-- VIEW 3: 7-DAY PLAN -->
+    <section id="view-plan" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">РАСЧЁТ НАГРУЗКИ НА «5» ЗА НЕДЕЛЮ ДО ЗАЧЁТА</div>
+          <h2>Оптимальный 7-дневный маршрут подготовки</h2>
+          <p>
+            <strong>Вердикт по срокам:</strong> на твёрдую «5» нужно <strong>6 дней системного разбора</strong> (по 3–4 часа в день) + <strong>1 день генерального прогона</strong>.
+            Если времени в обрез — реальный минимум в турбо-режиме: <strong>4–5 дней</strong> (по 5–6 часов), но день повторения схем перед зачётом обязателен.
+          </p>
+        </div>
+      </div>
+      <div class="strategy-cards">
+        <div class="strat-card">
+          <div class="strat-icon">🧠</div>
+          <h3>Почему учить хронологически</h3>
+          <p>Не зубрите 38 отдельных билетов. Военное искусство — это цепочка «проблема → решение»: фаланга неповоротлива → Эпаминонд делает косой удар → Рим дробит её на манипулы и когорты → появляется огнестрел → линии сменяются колоннами и каре.</p>
+        </div>
+        <div class="strat-card">
+          <div class="strat-icon">✏️</div>
+          <h3>Метод 30-секундной схемы</h3>
+          <p>На дифзачёте рисунок схемы сражения на листке за 30 секунд сразу выводит ответ на «5». Главные схемы к зачёту: 4 античных (Левктры, Гавгамелы, Канны, Фарсал), Куликово, Полтава, Кунерсдорф, Бородино, Сталинград, Курск и 1-й МАРУ.</p>
+        </div>
+        <div class="strat-card">
+          <div class="strat-icon">✈️</div>
+          <h3>Особое внимание — блок ВКС</h3>
+          <p>Вопросы 30–38 — это почти четверть перечня и прямой профиль кафедры ВКС. В папке с лекциями этих презентаций не было, поэтому здесь они расписаны максимально чётко: Вьетнам, ПВО, «Буря в пустыне», Югославия 1999 и построение 1-го МАРУ.</p>
+        </div>
+      </div>
+      <div id="plan-grid" class="plan-grid"></div>
+    </section>
+
+    <!-- VIEW 4: EXAM SIMULATOR & QUIZ -->
+    <section id="view-exam" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">БОЕВАЯ ПРОВЕРКА</div>
+          <h2>Экзаменатор и хронологический блиц</h2>
+          <p>Проверьте готовность как на настоящем дифференцированном зачёте: вытяните билет из 2 случайных вопросов или пройдите квиз по датам и тактическим прорывам.</p>
+        </div>
+      </div>
+
+      <div class="exam-grid">
+        <div class="exam-panel">
+          <div class="panel-top">
+            <h3>🎟 Генератор экзаменационного билета</h3>
+            <button id="draw-ticket-btn" class="btn-primary">Вытянуть новый билет</button>
+          </div>
+          <p class="muted">Билет формируется как на кафедре: 1 вопрос из классической истории (№1–24) + 1 вопрос из ВОВ или локальных войн/ВКС (№25–38).</p>
+          <div id="ticket-stage" class="ticket-stage"></div>
+        </div>
+
+        <div class="exam-panel">
+          <div class="panel-top">
+            <h3>⚡ Блиц-тест: хронология и тактика</h3>
+            <div class="quiz-score" id="quiz-score">Счёт: 0 / 0</div>
+          </div>
+          <div id="quiz-stage" class="quiz-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: LEADERBOARD -->
+    <section id="view-leaderboard" class="view">
+      <div class="section-head">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div class="eyebrow">ТАБЛИЦА ЛИДЕРОВ • GITHUB SYNC</div>
+            <h2>🏆 Рейтинг лучших по подготовке к Военной истории</h2>
+            <p>Общий балл считается автоматически из твоего прогресса: выученные билеты (× 15), запомненные битвы (× 20), лучший блиц-тест (× 3) и победы в Дуэли битв (× 7). Максимум — 1400 очков.</p>
+          </div>
+          <button class="btn-secondary" onclick="fetchLeaderboard(true)">🔄 Обновить таблицу</button>
+        </div>
+      </div>
+
+      <div class="exam-panel" style="margin-bottom:18px;">
+        <h3 style="margin:0 0 12px; font-family:var(--font-serif);">📊 Твой текущий результат</h3>
+        <div id="lbMySummary"></div>
+
+        <div class="lb-publish-bar">
+          <input id="lbNameInput" class="lb-input" maxlength="28" placeholder="Твоё имя или ник (например, Иван)" />
+          <input id="lbGroupInput" class="lb-input" maxlength="20" placeholder="Группа (необязательно, напр. РИ-251150)" />
+          <button class="btn-primary" onclick="submitToGitHubLeaderboard()">📤 Опубликовать на GitHub</button>
+          <button class="btn-secondary" onclick="copyLeaderboardResult()" title="Скопировать текст результата">📋 Скопировать</button>
+        </div>
+        <div id="lbSubmitNote" class="lb-note" style="display:none;"></div>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:10px 0 0;">
+          Как это работает: кнопка открывает предзаполненный GitHub Issue — достаточно нажать там <strong>Create / Submit new issue</strong>. Бот проверит данные, обновит <code>leaderboard.json</code> и автоматически закроет обращение.
+        </p>
+      </div>
+
+      <div class="exam-panel">
+        <div class="panel-top">
+          <h3>🥇 Таблица лидеров</h3>
+          <span id="lbStatus" style="font-size:12.5px; color:var(--ink-muted);">Загрузка рейтинга…</span>
+        </div>
+        <div id="lbTableWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Question Detail Modal (for quick open from Plan or Exam) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span id="modal-title">Вопрос</span>
+        <button id="modal-close" class="icon-btn" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>Атлас подготовки по «Военной истории» (УрФУ / кафедра ВКС) • Все 38 вопросов и 16 тактических схем • Работает офлайн</div>
+    <button id="reset-progress-btn" class="link-btn">Сбросить прогресс</button>
+  </footer>
+
+  <!-- Modular Data (works offline over file:// with zero CORS issues) -->
+  <script src="data/eras_and_plan.js"></script>
+  <script src="data/battles_helpers.js"></script>
+  <script src="data/battles.js"></script>
+  <script src="data/battles_part2.js"></script>
+  <script src="data/questions_1_19.js"></script>
+  <script src="data/questions_20_38.js"></script>
+  <script src="data/quiz.js"></script>
+  <script src="app.js"></script>
+  <script src="leaderboard.js"></script>
+</body>
+</html>

@@ -105,9 +105,9 @@ function siteTabsNav(active = "lectures") {
         <span class="site-tab-icon" aria-hidden="true">${ICONS.book}</span>
         <span>Конспекты лекций</span>
       </a>
-      <a class="site-tab${active === "prep" ? " active" : ""}" href="radiomaterials-prep/">
+      <a class="site-tab${active === "prep" ? " active" : ""}" href="military-history-prep/">
         <span class="site-tab-icon" aria-hidden="true">${ICONS.prep}</span>
-        <span>Подготовка к зачёту по радиоматериалам</span>
+        <span>Подготовка к зачёту по военной истории</span>
       </a>
     </nav>
   `;
@@ -115,11 +115,11 @@ function siteTabsNav(active = "lectures") {
 
 function prepFeatureCard() {
   return `
-    <a class="link-card link-card-featured" href="radiomaterials-prep/">
+    <a class="link-card link-card-featured" href="military-history-prep/">
       <div class="link-icon" aria-hidden="true">${ICONS.prep}</div>
       <div class="link-text">
-        <h3>Подготовка к зачёту по радиоматериалам</h3>
-        <p>Интерактивная база (108 вопросов), калькуляторы маркировки, схемы по ГОСТ, величины и симулятор зачёта</p>
+        <h3>Подготовка к зачёту по военной истории</h3>
+        <p>Интерактивный атлас (38 вопросов), 16 пошаговых схем сражений, тренажёр битв, план на 7 дней и экзаменатор</p>
       </div>
       <div class="link-arrow" aria-hidden="true">${ICONS.arrow}</div>
     </a>
@@ -136,13 +136,13 @@ function leaderboardPreviewCard() {
           <span class="lb-mini-pts">${p.score} б.</span>
         </span>
       `).join("")}</div>`
-    : `<p>Таблица лидеров на GitHub — отмечай вопросы, проходи тест и отправь свой результат первым!</p>`;
+    : `<p>Таблица лидеров на GitHub — отмечай вопросы и битвы, проходи блиц и отправь свой результат первым!</p>`;
 
   return `
-    <a class="link-card link-card-trophy" href="radiomaterials-prep/#leaderboard">
+    <a class="link-card link-card-trophy" href="military-history-prep/#leaderboard">
       <div class="link-icon" aria-hidden="true">${ICONS.trophy}</div>
       <div class="link-text">
-        <h3>Рейтинг лучших по подготовке</h3>
+        <h3>Рейтинг лучших по военной истории</h3>
         ${topHtml}
       </div>
       <div class="link-arrow" aria-hidden="true">${ICONS.arrow}</div>
@@ -283,11 +283,6 @@ function courseView(course) {
           <a class="crumb" href="#/">Все предметы</a>
         </div>
       </header>
-      ${course.id === "radiomaterials" ? `
-        <div class="links" style="margin-bottom:28px">
-          ${prepFeatureCard()}
-        </div>
-      ` : ""}
       <section class="page-head">
         <h1>Лекции</h1>
         <p class="lead">Папки с картинками внутри курса автоматически становятся лекциями.</p>
@@ -427,16 +422,17 @@ function plural(n, one, few, many) {
 
 async function loadLeaderboardPreview() {
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
-  const scoreOf = (l, m, f, d) => l * 5 + m * 4 + Math.min(f, 30) * 8 + Math.min(d, 60) * 3;
+  const scoreOf = (l, b, q, d) => l * 15 + b * 20 + q * 3 + Math.min(d, 30) * 7;
   const byKey = new Map();
   const add = (p) => {
     if (!p || !p.name) return;
+    if (p.subject && p.subject !== "military-history") return;
     const key = p.github ? `gh:${String(p.github).toLowerCase()}` : `name:${String(p.name).toLowerCase()}`;
-    const l = clamp(p.learned, 0, 108);
-    const m = clamp(p.mcqPct, 0, 100);
-    const f = clamp(p.freeDone, 0, 500);
-    const d = clamp(p.drills, 0, 1000);
-    const score = scoreOf(l, m, f, d);
+    const l = clamp(p.learned, 0, 38);
+    const b = clamp(p.battles, 0, 16);
+    const q = clamp(p.quizPct, 0, 100);
+    const d = clamp(p.duelWins, 0, 500);
+    const score = scoreOf(l, b, q, d);
     const prev = byKey.get(key);
     if (!prev || score > prev.score) byKey.set(key, { name: String(p.name).slice(0, 28), score });
   };
@@ -444,7 +440,9 @@ async function loadLeaderboardPreview() {
     const r = await fetch("leaderboard.json", { cache: "no-store" });
     if (r.ok) {
       const data = await r.json();
-      (data.players || []).forEach(add);
+      if (!data.subject || data.subject === "military-history") {
+        (data.players || []).forEach(add);
+      }
     }
   } catch {}
   try {
@@ -456,7 +454,7 @@ async function loadLeaderboardPreview() {
       (Array.isArray(issues) ? issues : []).forEach((issue) => {
         if (issue.pull_request) return;
         const body = String(issue.body || "");
-        const m = body.match(/<!--\s*LEADERBOARD_JSON\s*(\{[\s\S]*?\})\s*-->/);
+        const m = body.match(/<!--\s*LEADERBOARD_VH_JSON\s*(\{[\s\S]*?\})\s*-->/);
         if (!m) return;
         try {
           const raw = JSON.parse(m[1]);

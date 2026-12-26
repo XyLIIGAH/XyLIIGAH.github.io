@@ -17,8 +17,8 @@ jobs:
   sync:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      contains(github.event.issue.title, '[Рейтинг]') ||
-      contains(github.event.issue.body, 'LEADERBOARD_JSON')
+      contains(github.event.issue.title, '[Рейтинг ВИ]') ||
+      contains(github.event.issue.body, 'LEADERBOARD_VH_JSON')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
